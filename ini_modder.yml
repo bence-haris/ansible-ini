@@ -1,0 +1,16 @@
+- name: test my new module
+  hosts: localhost
+  vars:
+    section: TEST-2
+    option: icingadb/filter/objects
+    new_value: hostgroup.name=test_hostgroup2
+  tasks:
+    - name: Run INI 
+      file_ini:
+        path: /tmp/test.ini
+        section: "{{ section }}"
+        option: "{{ option }}"
+        value: "{{ new_value }}"
+        state: absent
+        separator: "|"
+      register: opt_value
